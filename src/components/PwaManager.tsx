@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
-import { Download, RefreshCw, WifiOff, X } from 'lucide-react'
+import { Download, RefreshCw, CheckCircle2, X } from 'lucide-react'
 import { Button } from '@/components/ui'
 
 /** Evento beforeinstallprompt (no tipado en lib.dom estándar). */
@@ -81,11 +81,11 @@ export function PwaManager() {
       {offlineReady && !needRefresh && (
         <div className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl border border-line bg-surface p-3 shadow-pop">
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-teal-50 text-teal-700">
-            <WifiOff className="size-[18px]" />
+            <CheckCircle2 className="size-[18px]" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-ink">Lista sin conexión</p>
-            <p className="text-xs text-muted">Ya puedes usar la app aunque pierdas internet.</p>
+            <p className="text-sm font-medium text-ink">Disponible también sin internet</p>
+            <p className="text-xs text-muted">La app se guardó en tu dispositivo; podrás usarla aunque te quedes sin conexión.</p>
           </div>
           <button
             aria-label="Cerrar"
