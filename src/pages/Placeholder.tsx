@@ -18,7 +18,7 @@ export default function Placeholder() {
           Esta pantalla todavía no está construida en el prototipo. Dime cuál quieres que arme a detalle y la
           diseñamos juntos.
         </p>
-        <Link to="/" className="mt-5 inline-block">
+        <Link to="/admin" className="mt-5 inline-block">
           <Button icon={ArrowLeft}>Volver al panel</Button>
         </Link>
       </div>

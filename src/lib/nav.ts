@@ -24,46 +24,46 @@ export type NavGroup = { label: string | null; items: NavItem[] }
 export const NAV: NavGroup[] = [
   {
     label: null,
-    items: [{ to: '/', label: 'Panel', icon: LayoutDashboard }],
+    items: [{ to: '/admin', label: 'Panel', icon: LayoutDashboard }],
   },
   {
     label: 'Perfiles',
     items: [
-      { to: '/perfiles', label: 'Perfiles', icon: FolderKanban, badge: '17' },
-      { to: '/perfiles/pendientes', label: 'Pendientes de cliente', icon: Clock3, badge: '3' },
-      { to: '/perfiles/nuevo', label: 'Crear perfil', icon: PlusCircle },
-      { to: '/perfiles/ia', label: 'Generar con IA', icon: Sparkles },
+      { to: '/admin/perfiles', label: 'Perfiles', icon: FolderKanban, badge: '17' },
+      { to: '/admin/perfiles/pendientes', label: 'Pendientes de cliente', icon: Clock3, badge: '3' },
+      { to: '/admin/perfiles/nuevo', label: 'Crear perfil', icon: PlusCircle },
+      { to: '/admin/perfiles/ia', label: 'Generar con IA', icon: Sparkles },
     ],
   },
   {
     label: 'Candidatos',
     items: [
-      { to: '/candidatos', label: 'Candidatos', icon: Users },
-      { to: '/aplicaciones', label: 'Aplicaciones', icon: Inbox },
-      { to: '/preseleccionados', label: 'Preseleccionados', icon: Star },
+      { to: '/admin/candidatos', label: 'Candidatos', icon: Users },
+      { to: '/admin/aplicaciones', label: 'Aplicaciones', icon: Inbox },
+      { to: '/admin/preseleccionados', label: 'Preseleccionados', icon: Star },
     ],
   },
   {
     label: 'CVs e IA',
     items: [
-      { to: '/carga-cvs', label: 'Carga masiva de CVs', icon: FileUp },
-      { to: '/analizar-cv', label: 'Analizar CV', icon: ScanSearch },
+      { to: '/admin/carga-cvs', label: 'Carga masiva de CVs', icon: FileUp },
+      { to: '/admin/analizar-cv', label: 'Analizar CV', icon: ScanSearch },
     ],
   },
   {
     label: 'Evaluación',
     items: [
-      { to: '/evaluaciones', label: 'Evaluaciones', icon: ClipboardCheck },
-      { to: '/psicometria', label: 'Psicometría', icon: Brain },
-      { to: '/entrevistas', label: 'Entrevistas', icon: Video },
+      { to: '/admin/evaluaciones', label: 'Evaluaciones', icon: ClipboardCheck },
+      { to: '/admin/psicometria', label: 'Psicometría', icon: Brain },
+      { to: '/admin/entrevistas', label: 'Entrevistas', icon: Video },
     ],
   },
   {
     label: 'Gestión',
     items: [
-      { to: '/clientes', label: 'Clientes', icon: Building2 },
-      { to: '/reportes', label: 'Reportes', icon: BarChart3 },
-      { to: '/correos', label: 'Correos', icon: Mail },
+      { to: '/admin/clientes', label: 'Clientes', icon: Building2 },
+      { to: '/admin/reportes', label: 'Reportes', icon: BarChart3 },
+      { to: '/admin/correos', label: 'Correos', icon: Mail },
     ],
   },
 ]

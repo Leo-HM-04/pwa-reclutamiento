@@ -2,9 +2,23 @@
 
 Aplicación web progresiva (PWA) para la gestión del proceso de reclutamiento y
 selección de personal de **Bausen**: perfiles de vacante, candidatos, análisis de
-CV con IA, evaluaciones y psicometría, con un panel directivo de indicadores.
+CV con IA, evaluaciones y psicometría, con un panel directivo de indicadores y un
+portal para empresas cliente.
 
-Proyecto Integrador — **Aplicaciones web progresivas** (10° cuatrimestre).
+Proyecto Integrador — **Aplicaciones web progresivas** (10° cuatrimestre, UVT).
+
+## Qué incluye (criterios del proyecto)
+
+- **Sitio de Presencia** (`/`) — página pública con información del proyecto y los
+  servicios desarrollados.
+- **Área de administrador** (`/admin`) — panel directivo, perfiles, candidatos,
+  carga de CVs y evaluaciones (barra lateral, acento naranja).
+- **Área de cliente** (`/cliente`) — portal donde cada empresa revisa sus vacantes
+  y aprueba a los candidatos presentados (barra superior, acento teal).
+- **Módulo principal con API** — la gestión de candidatos consume un servicio REST
+  (lectura y escritura) con estados de carga, error y degradación offline.
+- **PWA** — instalable, con service worker (Workbox), manifest e iconos; funciona
+  sin conexión.
 
 ## Tecnologías
 
@@ -14,46 +28,83 @@ Proyecto Integrador — **Aplicaciones web progresivas** (10° cuatrimestre).
 | Build / dev server | **Vite 5** | Arranque y recarga instantáneos (HMR), build optimizado |
 | Lenguaje | **TypeScript** | Tipado estático: menos errores en tiempo de desarrollo |
 | Estilos | **Tailwind CSS 3** | Sistema de diseño consistente mediante tokens |
-| Ruteo | **React Router 6** | Navegación SPA entre vistas |
+| Ruteo | **React Router 6** | Navegación SPA entre vistas y áreas por rol |
 | Iconos | **lucide-react** | Set de iconos de línea, coherente |
 | Gráficas | **Recharts** | Visualización de datos (tendencias, proyecciones) |
+| PWA | **vite-plugin-pwa / Workbox** | Service worker, precache y caché en tiempo de ejecución |
+| API (mock) | **json-server** | Servicio REST para el módulo principal en desarrollo |
 
 ## Cómo ejecutar
 
 ```bash
 npm install          # instala dependencias
-npm run dev          # servidor de desarrollo → http://localhost:5173
-npm run build        # build de producción (carpeta dist/)
-npm run preview      # sirve el build de producción
+npm run dev:all      # API (json-server :3001) + front (Vite :5173) a la vez
 ```
+
+O por separado:
+
+```bash
+npm run api          # solo el servicio REST  → http://localhost:3001
+npm run dev          # solo el front          → http://localhost:5173
+npm run build        # build de producción (carpeta dist/, genera el service worker)
+npm run preview      # sirve el build de producción (para probar la PWA instalable)
+```
+
+> El módulo de candidatos consume `http://localhost:3001` por defecto. Se puede
+> cambiar con la variable de entorno `VITE_API_URL`. Si el servicio no responde,
+> la app cae de forma controlada a los datos semilla incluidos (modo offline).
 
 ## Estructura
 
 ```
+api/
+  db.json            # datos del servicio REST (json-server)
+public/              # iconos PWA (192 / 512 / maskable / apple-touch), favicon
 src/
   components/
-    AppShell.tsx     # layout: sidebar + topbar + contenedor
+    AppShell.tsx     # layout del administrador (sidebar + topbar)
+    ClienteShell.tsx # layout del portal de cliente (barra superior)
+    PwaManager.tsx   # ciclo de vida PWA: actualizar / offline / instalar
     ui.tsx           # componentes base (Button, Card, Badge, Avatar, …)
   lib/
-    nav.ts           # configuración del menú de navegación
-    data.ts          # datos de ejemplo del dominio (mock)
+    api.ts           # cliente del servicio REST + tipos (DTO) + fallback offline
+    useApi.ts        # hook de consumo (carga, error, origen de datos)
+    nav.ts           # configuración del menú del administrador
+    data.ts          # datos de ejemplo del panel (mock)
     utils.ts         # utilidades (cn, iniciales, color de avatar)
   pages/
+    Presencia.tsx        # Sitio de Presencia (público)
     Dashboard.tsx        # Panel directivo: pipeline + KPIs + tendencia
     Perfiles.tsx         # Tabla de perfiles de reclutamiento
     PerfilesPendientes.tsx  # Aprobaciones del cliente
-    Candidatos.tsx       # Candidatos con % de match
+    Candidatos.tsx       # Módulo principal — consume la API (GET + PATCH)
     CargaCVs.tsx         # Carga masiva de CVs
     CarpetaPerfil.tsx    # Detalle del perfil (resumen + candidatos + timeline)
     Placeholder.tsx      # Rutas aún no construidas
-  App.tsx            # definición de rutas
+    cliente/
+      ClienteInicio.tsx       # Portal de cliente: resumen
+      ClienteAprobaciones.tsx # Aprobar / pedir cambios (PATCH)
+      ClienteCandidatos.tsx   # Candidatos presentados
+  App.tsx            # definición de rutas (/, /admin, /cliente)
   main.tsx           # punto de entrada
   index.css          # tokens de diseño + estilos base
 ```
 
+## Arquitectura
+
+- **Componentes por rol:** dos *shells* (administrador y cliente) comparten el
+  sistema de diseño (`components/ui.tsx`) pero presentan navegación y acento
+  distintos, sobre un mismo conjunto de datos.
+- **Capa de datos:** el acceso al servicio se centraliza en `lib/api.ts`
+  (patrón *API client / repositorio*), con tipos de transferencia (DTO) y un
+  *hook* `useApi` que expone `{ data, loading, error, source, refetch }`.
+- **Offline-first:** el service worker precachea la aplicación y aplica
+  *NetworkFirst* sobre la API; además `api.ts` degrada a datos semilla si no hay
+  red, de modo que la interfaz nunca queda vacía.
+
 ## Sistema de diseño
 
-- **Color:** naranja Bausen `#E8521E` (acción primaria) + teal `#0F766E` (datos/éxito);
+- **Color:** naranja Bausen `#E8521E` (administrador) + teal `#0F766E` (cliente/datos);
   fondo `#F4F5F7`, superficie `#FFFFFF`, semáforo de estado (teal/ámbar/rosa).
 - **Tipografía:** *Space Grotesk* (títulos y cifras) + *IBM Plex Sans* (cuerpo).
-- **Patrón distintivo:** pipeline de contratación horizontal en el panel.
+- **Patrón distintivo:** pipeline de contratación horizontal (panel y presencia).

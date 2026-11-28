@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -182,9 +183,9 @@ function Aprobaciones() {
     <Card className="p-5">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="font-display text-base font-semibold text-ink">Esperan al cliente</h2>
-        <a href="/perfiles/pendientes" className="text-[13px] font-medium text-brand hover:underline">
+        <Link to="/admin/perfiles/pendientes" className="text-[13px] font-medium text-brand hover:underline">
           Ver todo
-        </a>
+        </Link>
       </div>
       <ul className="space-y-1">
         {pendientes.map((p) => (

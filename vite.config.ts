@@ -40,16 +40,22 @@ export default defineConfig({
         ],
         shortcuts: [
           {
-            name: 'Nueva vacante',
-            short_name: 'Vacante',
-            description: 'Crear un nuevo perfil de vacante',
-            url: '/perfiles/nuevo',
+            name: 'Panel de administrador',
+            short_name: 'Panel',
+            description: 'Abrir el panel directivo',
+            url: '/admin',
           },
           {
             name: 'Candidatos',
             short_name: 'Candidatos',
             description: 'Ver la cartera de candidatos',
-            url: '/candidatos',
+            url: '/admin/candidatos',
+          },
+          {
+            name: 'Portal de cliente',
+            short_name: 'Cliente',
+            description: 'Acceso de cliente',
+            url: '/cliente',
           },
         ],
       },
@@ -58,6 +64,17 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
         runtimeCaching: [
+          {
+            // API del módulo principal: fresco si hay red, caché si no.
+            urlPattern: ({ url }) => url.port === '3001' || url.pathname.startsWith('/api/'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'reclutamiento-api',
+              networkTimeoutSeconds: 4,
+              expiration: { maxEntries: 50, maxAgeSeconds: 60 * 60 * 24 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             urlPattern: ({ url }) => url.origin === 'https://fonts.googleapis.com',
             handler: 'StaleWhileRevalidate',

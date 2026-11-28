@@ -1,23 +1,23 @@
 import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
-import { Search, Bell, PanelLeftClose, PanelLeft, Plus, Menu, X } from 'lucide-react'
+import { NavLink, Outlet, Link } from 'react-router-dom'
+import { Search, Bell, PanelLeftClose, PanelLeft, Plus, Menu, X, Home } from 'lucide-react'
 import { NAV } from '@/lib/nav'
 import { cn } from '@/lib/utils'
 import { Avatar, Button } from './ui'
 
 function Brand({ collapsed }: { collapsed: boolean }) {
   return (
-    <div className="flex items-center gap-2.5 px-3 h-16 shrink-0">
+    <Link to="/admin" className="flex items-center gap-2.5 px-3 h-16 shrink-0">
       <span className="grid size-9 place-items-center rounded-xl bg-brand text-white font-display text-lg font-bold shadow-sm">
         B
       </span>
       {!collapsed && (
         <div className="leading-tight">
           <div className="font-display text-[15px] font-semibold text-ink">Bausen</div>
-          <div className="text-[11px] text-muted">Reclutamiento</div>
+          <div className="text-[11px] text-muted">Administrador</div>
         </div>
       )}
-    </div>
+    </Link>
   )
 }
 
@@ -35,7 +35,7 @@ function SideNav({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: (
               <li key={it.to}>
                 <NavLink
                   to={it.to}
-                  end={it.to === '/'}
+                  end={it.to === '/admin'}
                   onClick={onNavigate}
                   title={collapsed ? it.label : undefined}
                   className={({ isActive }) =>
@@ -150,6 +150,14 @@ export default function AppShell() {
           </label>
 
           <div className="ml-auto flex items-center gap-1.5">
+            <Link
+              to="/"
+              className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[13px] font-medium text-muted hover:bg-zinc-100 hover:text-ink sm:inline-flex"
+              title="Ir al sitio de presencia"
+            >
+              <Home className="size-[18px]" />
+              <span className="hidden lg:inline">Sitio</span>
+            </Link>
             <button className="relative rounded-lg p-2 text-muted hover:bg-zinc-100" title="Notificaciones">
               <Bell className="size-[18px]" />
               <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-brand ring-2 ring-bg" />

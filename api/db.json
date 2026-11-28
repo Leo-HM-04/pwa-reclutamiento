@@ -1,0 +1,36 @@
+{
+  "candidatos": [
+    { "id": 1, "nombre": "Lizbeth Valdés Mendoza", "email": "lizbeth.valdes@mail.com", "telefono": "722-114-8820", "puesto": "Químico de Control de Calidad", "cliente": "Farmacéutica Nova", "match": 92, "estado": "Preseleccionado", "fuente": "LinkedIn", "cv": "lizbeth-valdes.pdf", "actualizado": "2026-11-24" },
+    { "id": 2, "nombre": "Adrián Martínez Rea", "email": "adrian.martinez@mail.com", "telefono": "55-2093-1174", "puesto": "Asesor de Ventas", "cliente": "Inmobiliaria Cedro", "match": 90, "estado": "En revisión", "fuente": "OCC", "cv": "adrian-martinez.pdf", "actualizado": "2026-11-25" },
+    { "id": 3, "nombre": "María Fernanda Mandujano", "email": "mf.mandujano@mail.com", "telefono": "722-551-0098", "puesto": "Coordinador de RH", "cliente": "Grupo Altamira", "match": 87, "estado": "Preseleccionado", "fuente": "Referido", "cv": "mf-mandujano.pdf", "actualizado": "2026-11-26" },
+    { "id": 4, "nombre": "María Fernanda Salcedo", "email": "mf.salcedo@mail.com", "telefono": "722-880-4412", "puesto": "Coordinador de RH", "cliente": "Grupo Altamira", "match": 84, "estado": "En revisión", "fuente": "LinkedIn", "cv": "mf-salcedo.pdf", "actualizado": "2026-11-26" },
+    { "id": 5, "nombre": "Katia Estefanía Torti", "email": "katia.torti@mail.com", "telefono": "722-330-7765", "puesto": "Químico de Control de Calidad", "cliente": "Farmacéutica Nova", "match": 83, "estado": "Contratado", "fuente": "OCC", "cv": "katia-torti.pdf", "actualizado": "2026-11-20" },
+    { "id": 6, "nombre": "Ariel Alejandro Esquivel", "email": "ariel.esquivel@mail.com", "telefono": "55-6611-2048", "puesto": "Analista de Sistemas", "cliente": "TecnoSur", "match": 81, "estado": "En revisión", "fuente": "Indeed", "cv": "ariel-esquivel.pdf", "actualizado": "2026-11-25" },
+    { "id": 7, "nombre": "Rafael Zacarías Castro", "email": "rafael.zacarias@mail.com", "telefono": "722-200-9931", "puesto": "Analista de Sistemas", "cliente": "TecnoSur", "match": 78, "estado": "Preseleccionado", "fuente": "LinkedIn", "cv": "rafael-zacarias.pdf", "actualizado": "2026-11-24" },
+    { "id": 8, "nombre": "Karla Melissa Calzada", "email": "karla.calzada@mail.com", "telefono": "722-445-6677", "puesto": "Asesor de Ventas", "cliente": "Inmobiliaria Cedro", "match": 74, "estado": "Rechazado", "fuente": "OCC", "cv": "karla-calzada.pdf", "actualizado": "2026-11-18" },
+    { "id": 9, "nombre": "César Gerardo Becerril", "email": "cesar.becerril@mail.com", "telefono": "55-7781-3390", "puesto": "Auxiliar Contable", "cliente": "Grupo Altamira", "match": 71, "estado": "En revisión", "fuente": "Referido", "cv": "cesar-becerril.pdf", "actualizado": "2026-11-26" },
+    { "id": 10, "nombre": "María Fernanda Dávila", "email": "mf.davila@mail.com", "telefono": "722-909-1123", "puesto": "Coordinador de RH", "cliente": "Grupo Altamira", "match": 67, "estado": "Preseleccionado", "fuente": "Indeed", "cv": "mf-davila.pdf", "actualizado": "2026-11-23" },
+    { "id": 11, "nombre": "Diego Alonso Ramírez", "email": "diego.ramirez@mail.com", "telefono": "722-118-5540", "puesto": "Jefe de Mantenimiento", "cliente": "Hotel Marena", "match": 64, "estado": "En revisión", "fuente": "OCC", "cv": "diego-ramirez.pdf", "actualizado": "2026-11-22" },
+    { "id": 12, "nombre": "Paola Jiménez Soto", "email": "paola.jimenez@mail.com", "telefono": "55-4420-8812", "puesto": "Auxiliar Contable", "cliente": "Grupo Altamira", "match": 59, "estado": "Rechazado", "fuente": "LinkedIn", "cv": "paola-jimenez.pdf", "actualizado": "2026-11-17" }
+  ],
+  "perfiles": [
+    { "id": 1, "puesto": "Químico de Control de Calidad", "cliente": "Farmacéutica Nova", "etapa": "Aplicación de pruebas", "candidatos": 12, "responsable": "Diego Salas", "estado": "busqueda", "vacantes": 2, "salario": "$28k–$34k MXN" },
+    { "id": 2, "puesto": "Asesor de Ventas", "cliente": "Inmobiliaria Cedro", "etapa": "En búsqueda", "candidatos": 8, "responsable": "Jesús Pedroza", "estado": "busqueda", "vacantes": 3, "salario": "$12k + comisión" },
+    { "id": 3, "puesto": "Coordinador de RH", "cliente": "Grupo Altamira", "etapa": "Preseleccionados", "candidatos": 15, "responsable": "Ana Ruiz", "estado": "preseleccion", "vacantes": 1, "salario": "$30k–$36k MXN" },
+    { "id": 4, "puesto": "Auxiliar Contable", "cliente": "Grupo Altamira", "etapa": "Pendiente de cliente", "candidatos": 3, "responsable": "Jesús Pedroza", "estado": "pendiente", "vacantes": 1, "salario": "$16k–$19k MXN" },
+    { "id": 5, "puesto": "Analista de Sistemas", "cliente": "TecnoSur", "etapa": "En búsqueda", "candidatos": 9, "responsable": "Diego Salas", "estado": "busqueda", "vacantes": 1, "salario": "$32k–$40k MXN" },
+    { "id": 6, "puesto": "Jefe de Mantenimiento", "cliente": "Hotel Marena", "etapa": "Contratado", "candidatos": 6, "responsable": "Jesús Pedroza", "estado": "contratado", "vacantes": 1, "salario": "$25k–$30k MXN" }
+  ],
+  "clientes": [
+    { "id": 1, "nombre": "Grupo Altamira", "sector": "Corporativo", "procesosActivos": 3, "contacto": "rh@grupoaltamira.mx" },
+    { "id": 2, "nombre": "Farmacéutica Nova", "sector": "Farmacéutica", "procesosActivos": 1, "contacto": "talento@farmanova.mx" },
+    { "id": 3, "nombre": "Inmobiliaria Cedro", "sector": "Bienes raíces", "procesosActivos": 1, "contacto": "ventas@cedro.mx" },
+    { "id": 4, "nombre": "TecnoSur", "sector": "Tecnología", "procesosActivos": 1, "contacto": "ti@tecnosur.mx" },
+    { "id": 5, "nombre": "Hotel Marena", "sector": "Hotelería", "procesosActivos": 1, "contacto": "rrhh@hotelmarena.mx" }
+  ],
+  "aprobaciones": [
+    { "id": 1, "perfilId": 3, "puesto": "Coordinador de RH", "cliente": "Grupo Altamira", "candidatos": 4, "enviado": "2026-11-26", "estado": "pendiente", "dias": 2 },
+    { "id": 2, "perfilId": 4, "puesto": "Auxiliar Contable", "cliente": "Grupo Altamira", "candidatos": 3, "enviado": "2026-11-25", "estado": "pendiente", "dias": 3 },
+    { "id": 3, "perfilId": 1, "puesto": "Químico de Control de Calidad", "cliente": "Farmacéutica Nova", "candidatos": 5, "enviado": "2026-11-20", "estado": "aprobado", "dias": 0 }
+  ]
+}
