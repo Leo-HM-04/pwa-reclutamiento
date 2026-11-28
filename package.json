@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "api": "json-server --watch api/db.json --port 3001",
-    "dev:all": "concurrently -k -n api,web -c magenta,cyan \"npm:api\" \"npm:dev\"",
+    "ai": "node server/ai.mjs",
+    "dev:all": "concurrently -k -n api,ai,web -c magenta,yellow,cyan \"npm:api\" \"npm:ai\" \"npm:dev\"",
     "build": "vite build",
     "preview": "vite preview"
   },

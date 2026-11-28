@@ -8,6 +8,8 @@ import PerfilesPendientes from './pages/PerfilesPendientes'
 import Candidatos from './pages/Candidatos'
 import CargaCVs from './pages/CargaCVs'
 import CarpetaPerfil from './pages/CarpetaPerfil'
+import GenerarPerfilIA from './pages/GenerarPerfilIA'
+import AnalizarCV from './pages/AnalizarCV'
 import Placeholder from './pages/Placeholder'
 import ClienteInicio from './pages/cliente/ClienteInicio'
 import ClienteAprobaciones from './pages/cliente/ClienteAprobaciones'
@@ -25,8 +27,10 @@ export default function App() {
         <Route path="perfiles" element={<Perfiles />} />
         <Route path="perfiles/pendientes" element={<PerfilesPendientes />} />
         <Route path="perfiles/carpeta" element={<CarpetaPerfil />} />
+        <Route path="perfiles/ia" element={<GenerarPerfilIA />} />
         <Route path="candidatos" element={<Candidatos />} />
         <Route path="carga-cvs" element={<CargaCVs />} />
+        <Route path="analizar-cv" element={<AnalizarCV />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
 

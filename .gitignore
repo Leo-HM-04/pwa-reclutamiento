@@ -28,3 +28,8 @@ logs
 
 # PWA dev service worker
 dev-dist
+
+# Variables de entorno (contienen la llave de IA — NUNCA commitear)
+.env
+.env.*
+!.env.example
