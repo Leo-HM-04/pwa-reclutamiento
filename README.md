@@ -17,6 +17,8 @@ Proyecto Integrador — **Aplicaciones web progresivas** (10° cuatrimestre, UVT
   y aprueba a los candidatos presentados (barra superior, acento teal).
 - **Módulo principal con API** — la gestión de candidatos consume un servicio REST
   (lectura y escritura) con estados de carga, error y degradación offline.
+- **IA Local Bausen** — generación de perfiles de vacante y análisis de CV con IA,
+  a través de un proxy que resguarda la llave del lado servidor.
 - **PWA** — instalable, con service worker (Workbox), manifest e iconos; funciona
   sin conexión.
 
@@ -33,22 +35,30 @@ Proyecto Integrador — **Aplicaciones web progresivas** (10° cuatrimestre, UVT
 | Gráficas | **Recharts** | Visualización de datos (tendencias, proyecciones) |
 | PWA | **vite-plugin-pwa / Workbox** | Service worker, precache y caché en tiempo de ejecución |
 | API (mock) | **json-server** | Servicio REST para el módulo principal en desarrollo |
+| IA | **Proxy Node → gateway Bausen** | Genera perfiles y analiza CVs (modelo qwen3.5) |
 
 ## Cómo ejecutar
 
 ```bash
 npm install          # instala dependencias
-npm run dev:all      # API (json-server :3001) + front (Vite :5173) a la vez
+cp .env.example .env # configura la llave de IA (ver abajo)
+npm run dev:all      # API (:3001) + IA (:8787) + front (:5173) a la vez
 ```
 
 O por separado:
 
 ```bash
 npm run api          # solo el servicio REST  → http://localhost:3001
+npm run ai           # solo el proxy de IA    → http://localhost:8787
 npm run dev          # solo el front          → http://localhost:5173
 npm run build        # build de producción (carpeta dist/, genera el service worker)
 npm run preview      # sirve el build de producción (para probar la PWA instalable)
 ```
+
+> **IA:** copia `.env.example` a `.env` y coloca `PROXY_API_KEY` (la llave del
+> gateway de Bausen). El proxy (`server/ai.mjs`) es el único que la usa; el
+> frontend nunca recibe la llave. Sin `.env`, las pantallas de IA avisan que el
+> servicio no está disponible, pero el resto de la app funciona igual.
 
 > El módulo de candidatos consume `http://localhost:3001` por defecto. Se puede
 > cambiar con la variable de entorno `VITE_API_URL`. Si el servicio no responde,
