@@ -108,6 +108,21 @@ export async function patchCandidato(id: number, patch: Partial<Candidato>): Pro
   }
 }
 
+/** Crea un perfil de vacante en el servicio (POST). */
+export async function postPerfil(perfil: Partial<Perfil>): Promise<Perfil | null> {
+  try {
+    const res = await fetch(`${API_BASE}/perfiles`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(perfil),
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return (await res.json()) as Perfil
+  } catch {
+    return null
+  }
+}
+
 /** Actualiza el estado de una aprobación (PATCH) desde el portal de cliente. */
 export async function patchAprobacion(id: number, patch: Partial<Aprobacion>): Promise<Aprobacion | null> {
   try {

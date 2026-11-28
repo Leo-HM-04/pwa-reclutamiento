@@ -10,6 +10,15 @@ import CargaCVs from './pages/CargaCVs'
 import CarpetaPerfil from './pages/CarpetaPerfil'
 import GenerarPerfilIA from './pages/GenerarPerfilIA'
 import AnalizarCV from './pages/AnalizarCV'
+import CrearPerfil from './pages/CrearPerfil'
+import Aplicaciones from './pages/Aplicaciones'
+import Preseleccionados from './pages/Preseleccionados'
+import Evaluaciones from './pages/Evaluaciones'
+import Psicometria from './pages/Psicometria'
+import Entrevistas from './pages/Entrevistas'
+import Clientes from './pages/Clientes'
+import Reportes from './pages/Reportes'
+import Correos from './pages/Correos'
 import Placeholder from './pages/Placeholder'
 import ClienteInicio from './pages/cliente/ClienteInicio'
 import ClienteAprobaciones from './pages/cliente/ClienteAprobaciones'
@@ -27,10 +36,19 @@ export default function App() {
         <Route path="perfiles" element={<Perfiles />} />
         <Route path="perfiles/pendientes" element={<PerfilesPendientes />} />
         <Route path="perfiles/carpeta" element={<CarpetaPerfil />} />
+        <Route path="perfiles/nuevo" element={<CrearPerfil />} />
         <Route path="perfiles/ia" element={<GenerarPerfilIA />} />
         <Route path="candidatos" element={<Candidatos />} />
+        <Route path="aplicaciones" element={<Aplicaciones />} />
+        <Route path="preseleccionados" element={<Preseleccionados />} />
         <Route path="carga-cvs" element={<CargaCVs />} />
         <Route path="analizar-cv" element={<AnalizarCV />} />
+        <Route path="evaluaciones" element={<Evaluaciones />} />
+        <Route path="psicometria" element={<Psicometria />} />
+        <Route path="entrevistas" element={<Entrevistas />} />
+        <Route path="clientes" element={<Clientes />} />
+        <Route path="reportes" element={<Reportes />} />
+        <Route path="correos" element={<Correos />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
 
