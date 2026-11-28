@@ -3,7 +3,11 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 
+// En GitHub Pages la app se sirve bajo /pwa-reclutamiento/; en local, bajo /.
+const base = process.env.GHPAGES ? '/pwa-reclutamiento/' : '/'
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -25,8 +29,8 @@ export default defineConfig({
         theme_color: '#E8521E',
         background_color: '#FFFFFF',
         display: 'standalone',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         categories: ['business', 'productivity'],
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -43,30 +47,30 @@ export default defineConfig({
             name: 'Panel de administrador',
             short_name: 'Panel',
             description: 'Abrir el panel directivo',
-            url: '/admin',
+            url: `${base}admin`,
           },
           {
             name: 'Candidatos',
             short_name: 'Candidatos',
             description: 'Ver la cartera de candidatos',
-            url: '/admin/candidatos',
+            url: `${base}admin/candidatos`,
           },
           {
             name: 'Portal de cliente',
             short_name: 'Cliente',
             description: 'Acceso de cliente',
-            url: '/cliente',
+            url: `${base}cliente`,
           },
         ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         cleanupOutdatedCaches: true,
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
         runtimeCaching: [
           {
             // API del módulo principal: fresco si hay red, caché si no.
-            urlPattern: ({ url }) => url.port === '3001' || url.pathname.startsWith('/api/'),
+            urlPattern: ({ url }) => url.port === '3001' || url.pathname.includes('/api/'),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'reclutamiento-api',

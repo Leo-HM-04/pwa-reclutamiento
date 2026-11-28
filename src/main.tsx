@@ -5,9 +5,12 @@ import App from './App'
 import { PwaManager } from './components/PwaManager'
 import './index.css'
 
+// Soporta el subpath de GitHub Pages (import.meta.env.BASE_URL) y la raíz en local.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <App />
       <PwaManager />
     </BrowserRouter>
