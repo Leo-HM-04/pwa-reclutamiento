@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { Sparkles, Wand2, Loader2, AlertCircle, Copy, Check, RefreshCw } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Sparkles, Wand2, Loader2, AlertCircle, Copy, Check, RefreshCw, FolderPlus, ArrowRight } from 'lucide-react'
 import { Card, PageHeader, Button, Badge } from '@/components/ui'
 import { generarPerfil, type PerfilIA } from '@/lib/ai'
+import { postPerfil } from '@/lib/api'
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -49,6 +51,8 @@ export default function GenerarPerfilIA() {
   const [error, setError] = useState<string | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
+  const [creando, setCreando] = useState(false)
+  const [creada, setCreada] = useState(false)
 
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -62,6 +66,7 @@ export default function GenerarPerfilIA() {
     setError(null)
     setAviso(null)
     setPerfil(null)
+    setCreada(false)
     try {
       const r = await generarPerfil(form)
       if (r.perfil) setPerfil(r.perfil)
@@ -91,6 +96,35 @@ export default function GenerarPerfilIA() {
     navigator.clipboard?.writeText(txt)
     setCopied(true)
     setTimeout(() => setCopied(false), 1500)
+  }
+
+  async function crearVacante() {
+    if (!perfil) return
+    setCreando(true)
+    setError(null)
+    const nuevo = await postPerfil({
+      puesto: form.puesto,
+      cliente: form.empresa || 'Sin asignar',
+      etapa: 'Borrador',
+      estado: 'borrador',
+      candidatos: 0,
+      vacantes: 1,
+      salario: perfil.rango_salarial,
+      responsable: '',
+      // Contenido generado por la IA (lo conserva el servicio):
+      modalidad: form.modalidad,
+      seniority: form.seniority,
+      resumen: perfil.resumen,
+      responsabilidades: perfil.responsabilidades,
+      requisitos: perfil.requisitos,
+      habilidades_tecnicas: perfil.habilidades_tecnicas,
+      habilidades_blandas: perfil.habilidades_blandas,
+      beneficios: perfil.beneficios,
+      origen: 'IA',
+    } as any)
+    setCreando(false)
+    if (nuevo) setCreada(true)
+    else setError('No se pudo crear la vacante. ¿Está corriendo el servicio? (npm run api)')
   }
 
   return (
@@ -201,6 +235,35 @@ export default function GenerarPerfilIA() {
                   </Button>
                 </div>
               </div>
+
+              {creada ? (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teal-200 bg-teal-50 p-3">
+                  <div className="flex items-center gap-2 text-[13px] font-medium text-teal-800">
+                    <Check className="size-4" /> Vacante creada para “{form.empresa || 'Sin asignar'}”.
+                  </div>
+                  <Link to="/admin/perfiles">
+                    <Button size="sm" variant="outline" icon={ArrowRight}>
+                      Ver en Perfiles
+                    </Button>
+                  </Link>
+                </div>
+              ) : (
+                <Button
+                  variant="primary"
+                  icon={creando ? undefined : FolderPlus}
+                  className="w-full"
+                  onClick={crearVacante}
+                  disabled={creando}
+                >
+                  {creando ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" /> Creando vacante…
+                    </>
+                  ) : (
+                    'Crear vacante con este perfil'
+                  )}
+                </Button>
+              )}
 
               <p className="rounded-lg bg-panel p-3 text-[13.5px] leading-relaxed text-ink/80">{perfil.resumen}</p>
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, Outlet, Link } from 'react-router-dom'
+import { NavLink, Outlet, Link, useNavigate } from 'react-router-dom'
 import { Search, Bell, PanelLeftClose, PanelLeft, Plus, Menu, X, Home } from 'lucide-react'
 import { NAV } from '@/lib/nav'
 import { cn } from '@/lib/utils'
@@ -91,6 +91,7 @@ function UserCard({ collapsed }: { collapsed: boolean }) {
 export default function AppShell() {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const navigate = useNavigate()
 
   return (
     <div className="min-h-screen bg-bg text-ink">
@@ -162,7 +163,7 @@ export default function AppShell() {
               <Bell className="size-[18px]" />
               <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-brand ring-2 ring-bg" />
             </button>
-            <Button variant="primary" icon={Plus} className="ml-1">
+            <Button variant="primary" icon={Plus} className="ml-1" onClick={() => navigate('/admin/perfiles/nuevo')}>
               <span className="hidden sm:inline">Nueva vacante</span>
             </Button>
           </div>
